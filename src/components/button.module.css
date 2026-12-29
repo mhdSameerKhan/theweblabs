@@ -1,0 +1,67 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 99px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 600;
+  font-stretch: 106%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.3s,
+    scale 0.25s var(--ease-out);
+}
+
+/* A bar runs through on hover, left to right like the logo. */
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bg-hover);
+  transform: translateX(-102%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--fg-hover);
+  }
+
+  .button:hover::before {
+    transform: none;
+  }
+}
+
+.button:active {
+  scale: 0.96;
+}
+
+.leaf {
+  --bg: var(--leaf);
+  --fg: var(--ink);
+  --bg-hover: var(--white);
+  --fg-hover: var(--ink);
+}
+
+.ink {
+  --bg: var(--ink);
+  --fg: var(--white);
+  --bg-hover: var(--pine);
+  --fg-hover: var(--white);
+}
+
+.small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9688rem;
+}

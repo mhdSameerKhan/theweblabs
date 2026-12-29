@@ -1,0 +1,242 @@
+.bigToggle {
+  scale: 1.7;
+}
+
+.skeleton {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 2px;
+  width: 260px;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.avatar {
+  position: relative;
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: var(--kite-sky);
+  overflow: hidden;
+}
+
+.avatar svg {
+  height: 58px;
+  width: auto;
+}
+
+.bone {
+  position: relative;
+  justify-self: start;
+  align-self: end;
+  line-height: 1.3;
+}
+
+.bone:last-child {
+  align-self: start;
+}
+
+.bone b {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.avatar::after,
+.bone::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border-radius: 99px;
+  background: #c9d8cf;
+  clip-path: inset(0 0 0 100% round 99px);
+}
+
+.avatar::after {
+  inset: 0;
+  border-radius: 16px;
+}
+
+:global([data-motion="full"]) .avatar::after,
+:global([data-motion="full"]) .bone::after {
+  animation: handoff 1.7s var(--ease-in-out) backwards;
+}
+
+:global([data-motion="full"]) .bone::after {
+  animation-delay: 0.12s;
+}
+
+:global([data-motion="full"]) .bone:last-child::after {
+  animation-delay: 0.24s;
+}
+
+:global([data-motion="full"]) .bone > *,
+:global([data-motion="full"]) .avatar > * {
+  animation: appear 1.7s step-end backwards;
+}
+
+@keyframes handoff {
+  0%,
+  60% {
+    clip-path: inset(0 0 0 0 round 99px);
+  }
+  100% {
+    clip-path: inset(0 0 0 100% round 99px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.pad {
+  position: absolute;
+  inset: 0;
+}
+
+.padButton {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  font-weight: 600;
+}
+
+.pad:has(.menu) .padButton {
+  color: transparent;
+}
+
+.menu {
+  position: absolute;
+  display: grid;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 16px 40px -14px rgb(6 36 26 / 0.45);
+}
+
+.menu button {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--mist);
+}
+
+.tilt {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.tilt:active {
+  cursor: grabbing;
+}
+
+.tilt svg {
+  width: auto;
+  height: 210px;
+  pointer-events: none;
+}
+
+.dial {
+  position: relative;
+  width: 240px;
+  border-radius: 40px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial svg {
+  width: 100%;
+}
+
+.dial output {
+  position: absolute;
+  left: 10%;
+  right: 14%;
+  top: 27%;
+  font-size: 3rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-align: right;
+  padding-right: 26%;
+}
+
+.stretch {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  cursor: default;
+  user-select: none;
+}
+
+.rush {
+  border-radius: 30px;
+}
+
+.rush svg {
+  width: 190px;
+}
+
+.rush g rect {
+  animation: rush 0.7s var(--ease-out) backwards;
+}
+
+.rush g rect:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.rush g rect:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+@keyframes rush {
+  from {
+    transform: translateX(-420px);
+    opacity: 0;
+  }
+}

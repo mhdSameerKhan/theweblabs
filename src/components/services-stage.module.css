@@ -1,0 +1,126 @@
+.section {
+  padding: var(--section) var(--pad);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 48px;
+}
+
+.title {
+  font-size: var(--step-4);
+}
+
+.head p {
+  text-wrap: balance;
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(40px, 6vw, 88px);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Four stacked bars, like the logo. The pill hugs the label it sits behind. */
+.tabs {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-left: calc(-1 * clamp(18px, 1.9vw, 30px));
+}
+
+.tabs button {
+  position: relative;
+  padding: 0.24em clamp(18px, 1.9vw, 30px) 0.3em;
+  border-radius: 99px;
+  font-size: var(--step-3);
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-align: left;
+  white-space: nowrap;
+  color: #7d9488;
+  transition: color 0.25s;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tabs button > span:last-child {
+  position: relative;
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--leaf);
+}
+
+.text {
+  min-height: 116px;
+  max-width: 400px;
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.text a {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.stage {
+  position: relative;
+  height: clamp(480px, 46vw, 640px);
+}
+
+.slide {
+  height: 100%;
+}
+
+@media (max-width: 899px) {
+  .head,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    margin-left: -18px;
+  }
+
+  .stage {
+    height: 480px;
+  }
+
+  .text {
+    min-height: 0;
+  }
+
+  .side {
+    gap: 20px;
+  }
+}

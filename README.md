@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Web Labs
 
-## Getting Started
-
-First, run the development server:
+The studio website. Next.js 16 (App Router), React 19, CSS Modules.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before it goes live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env.local` and fill it in. The contact form sends email through
+   [Resend](https://resend.com). Until the three mail settings exist, visitors see a
+   "did not send" message and the server logs why.
+2. Add your email address and social links in `src/content/site.ts`. Empty values stay hidden.
+3. Read `src/content/services.ts` and `src/content/process.ts`. They describe what clients get,
+   so every line should be something you really do.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| Path | What it holds |
+| --- | --- |
+| `src/content` | All facts and most copy |
+| `src/app` | Routes: home, services, lab, contact, 404 |
+| `src/components` | Page sections and interface parts |
+| `src/components/lab` | The lab catalogue and its demos |
+| `src/lib/springs.ts` | Spring settings, shared by the site and quoted in the lab |
 
-To learn more about Next.js, take a look at the following resources:
+## Motion
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Intros and word reveals are CSS, so they start before JavaScript loads.
+- GSAP ScrollTrigger drives the hero exit and the "How a site gets made" scene.
+- Motion handles springs, dragging and layout changes. Lenis smooths wheel scrolling.
+- The footer has a motion switch. It starts from the visitor's system setting and remembers
+  their choice. New animation should check `useReducedMotion()` from
+  `src/lib/motion-preference.ts`, or use CSS, which the switch already covers.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The logo in `src/components/logo.tsx` is a vector trace of `public/Logo_light_1.png`.

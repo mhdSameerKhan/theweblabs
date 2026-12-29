@@ -1,0 +1,72 @@
+.footer {
+  --toggle-off: #48695b;
+  padding: clamp(64px, 8vw, 112px) var(--pad) 0;
+  background: var(--bottle);
+  overflow: clip;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px clamp(40px, 6vw, 96px);
+}
+
+.columns a {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--on-dark-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.columns a:hover {
+  color: var(--white);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.toTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+
+.toTop svg {
+  width: 60px;
+  margin-right: 16px;
+  transition: rotate 0.6s var(--ease-out);
+}
+
+.toTop:hover svg {
+  rotate: -45deg;
+}
+
+.wordmark {
+  display: flex;
+  justify-content: center;
+  margin: clamp(40px, 6vw, 88px) calc(-1 * var(--pad)) 0;
+  padding: 0.02em var(--pad) 0;
+  font-size: 18.6vw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  cursor: default;
+  user-select: none;
+}
+
+.accent {
+  color: var(--leaf);
+}

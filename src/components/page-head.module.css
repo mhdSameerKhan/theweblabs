@@ -1,0 +1,25 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 28px 64px;
+  padding: calc(var(--header) + clamp(56px, 9vw, 128px)) var(--pad) clamp(48px, 6vw, 88px);
+  background: var(--bottle);
+}
+
+.title {
+  font-size: var(--step-4);
+  line-height: 1;
+}
+
+.head p {
+  color: var(--on-dark-soft);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+@media (max-width: 899px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

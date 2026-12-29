@@ -1,0 +1,61 @@
+.tile :is(h2, h3) {
+  margin-top: 18px;
+  font-size: 1.375rem;
+  font-stretch: 106%;
+  letter-spacing: -0.03em;
+}
+
+.tile p {
+  max-width: 44ch;
+  margin-top: 6px;
+  color: var(--tile-soft, var(--ink-soft));
+  line-height: 1.45;
+}
+
+.tile .settings {
+  margin-top: 10px;
+  color: var(--tile-fg, var(--ink));
+  font-size: 0.875rem;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 320px;
+  border-radius: 32px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.stage[data-tone="mist"] {
+  background: var(--mist);
+  --tabs-bg: rgb(6 36 26 / 0.1);
+}
+
+.stage[data-tone="leaf"] {
+  background: var(--leaf);
+  --focus: var(--ink);
+}
+
+.stage[data-tone="sky"] {
+  background: var(--kite-sky);
+}
+
+.stage[data-tone="yellow"] {
+  background: var(--kite-yellow);
+  --hold-bg: var(--white);
+  --hold-fill: var(--kite-red);
+  --hold-fill-fg: var(--ink);
+}
+
+.stage[data-tone="pine"] {
+  background: var(--pine);
+  color: var(--white);
+}
+
+.stage[data-tone="bottle"] {
+  background: var(--bottle);
+  color: var(--white);
+  --search-bg: var(--leaf);
+}

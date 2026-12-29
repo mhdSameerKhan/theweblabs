@@ -1,0 +1,61 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 48px clamp(40px, 7vw, 128px);
+  min-height: 100svh;
+  padding: calc(var(--header) + clamp(48px, 6vw, 96px)) var(--pad) var(--section);
+  background: var(--mist);
+}
+
+.title {
+  font-size: var(--step-4);
+  line-height: 0.98;
+}
+
+.tips {
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.tips h2 {
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+}
+
+.tips ul {
+  max-width: 400px;
+  margin-top: 10px;
+}
+
+.tips li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.side > p {
+  margin-top: 28px;
+}
+
+@media (max-width: 899px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The form comes first on a phone; the tips follow it. */
+  .side {
+    display: contents;
+  }
+
+  .tips {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .side > p {
+    order: 2;
+    margin-top: 0;
+  }
+}

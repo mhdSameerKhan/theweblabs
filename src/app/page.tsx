@@ -1,35 +1,17 @@
-
-import styles from './page.module.css';
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'The Web Labs | Coming Soon',
-  description: 'Something special is coming soon.',
-};
+import { BuildScene } from "@/components/build-scene";
+import { Closing } from "@/components/closing";
+import { Hero } from "@/components/hero";
+import { LabRail } from "@/components/lab/lab-rail";
+import { ServicesStage } from "@/components/services-stage";
 
 export default function Home() {
   return (
-    <main className={styles.container}>
-      <div className={styles.glow} />
-
-      <div className={styles.content}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/Logo_light_1.png"
-          alt="The Web Labs Logo"
-          className={styles.logo}
-        />
-
-        <h1 className={styles.brandText}>
-          the<span className={styles.brandGreen}>web</span>labs
-        </h1>
-
-        <p className={styles.subtitle}>Coming Soon</p>
-
-        <div className={styles.progressContainer}>
-          <div className={styles.progressBar}></div>
-        </div>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <ServicesStage />
+      <BuildScene />
+      <LabRail />
+      <Closing />
+    </>
   );
 }

@@ -1,0 +1,194 @@
+.form {
+  display: grid;
+  gap: 28px;
+}
+
+.needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+}
+
+.needs legend,
+.field label {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.needs label {
+  position: relative;
+  cursor: pointer;
+}
+
+.needs input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Checking a pill opens a gap for the tick, so the pill grows from the left. */
+.needs span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--white);
+  font-weight: 550;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    scale 0.3s var(--ease-out);
+}
+
+.needs span::before {
+  content: "";
+  width: 0;
+  height: 9px;
+  margin-top: -4px;
+  border: solid var(--leaf);
+  border-width: 0;
+  rotate: -45deg;
+  scale: 0;
+  transition:
+    width 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out),
+    scale 0.35s var(--ease-out);
+}
+
+.needs input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.needs input:checked + span::before {
+  width: 15px;
+  margin-right: 10px;
+  border-width: 0 0 3px 3px;
+  scale: 1;
+}
+
+.needs input:focus-visible + span {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.needs label:active span {
+  scale: 0.95;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+  align-items: start;
+}
+
+.field label {
+  display: block;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgb(6 36 26 / 0.2);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ink);
+  outline: 0;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.error,
+.failed {
+  color: var(--danger);
+  font-weight: 550;
+}
+
+.error {
+  margin-top: 8px;
+}
+
+.failed {
+  max-width: 52ch;
+}
+
+.fax {
+  position: absolute;
+  left: -9999px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  --hold-bg: var(--white);
+}
+
+.thanks svg {
+  width: 88px;
+  margin-left: -4px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.thanks circle {
+  rotate: -90deg;
+  transform-origin: center;
+  animation: draw 0.7s var(--ease-in-out) backwards;
+}
+
+.thanks path {
+  animation: draw 0.35s var(--ease-out) 0.6s backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.thanks h2 {
+  margin-top: 28px;
+  font-size: var(--step-3);
+  outline: 0;
+}
+
+.thanks p {
+  margin-top: 16px;
+  font-size: var(--step-1);
+}
+
+@media (max-width: 599px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}

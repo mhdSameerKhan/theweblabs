@@ -1,0 +1,22 @@
+.kite {
+  overflow: visible;
+}
+
+.tail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: tail 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes tail {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}

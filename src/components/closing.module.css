@@ -1,0 +1,44 @@
+.section {
+  --focus: var(--ink);
+  position: relative;
+  padding: var(--section) var(--pad);
+  background: var(--leaf);
+  overflow: clip;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  right: -9vw;
+  width: min(62vw, 980px);
+  overflow: visible;
+  transform: translateY(-50%);
+}
+
+.ring path {
+  fill: #92e982;
+}
+
+.title {
+  position: relative;
+  max-width: 8.6em;
+  font-size: clamp(3rem, 1rem + 8.4vw, 9rem);
+  line-height: 0.98;
+}
+
+.action {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: clamp(32px, 4vw, 56px);
+  font-size: var(--step-1);
+}
+
+@media (max-width: 699px) {
+  .ring {
+    right: -40vw;
+    width: 130vw;
+  }
+}

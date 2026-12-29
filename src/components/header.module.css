@@ -1,0 +1,278 @@
+.header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header);
+  padding: 0 var(--pad);
+  background: var(--bottle);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.header[data-hidden="true"]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex: 1 1 0;
+}
+
+.mark {
+  width: 46px;
+  height: auto;
+}
+
+/* The bars slip back and rush in again, like the intro. */
+.brand:hover .mark g rect {
+  animation: rush 0.5s var(--ease-out) backwards;
+}
+
+.brand:hover .mark g rect:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.brand:hover .mark g rect:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+@keyframes rush {
+  from {
+    transform: translateX(-180px);
+    opacity: 0;
+  }
+}
+
+.wordmark {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.wordmark span {
+  color: var(--leaf);
+}
+
+.nav {
+  display: flex;
+}
+
+.item {
+  position: relative;
+}
+
+.guide {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--bottle-raised);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font-size: 0.9688rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.chevron {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.35s var(--ease-out);
+}
+
+.chevron[data-open="true"] {
+  rotate: 180deg;
+}
+
+/* Grows out of the Services button, so the origin sits under its centre. */
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -8px;
+  width: 372px;
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--white);
+  color: var(--ink);
+  transform-origin: 66px -8px;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+}
+
+.menu a {
+  display: grid;
+  gap: 1px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--mist);
+}
+
+.menu strong {
+  font-weight: 600;
+}
+
+.menu span {
+  color: var(--ink-soft);
+  font-size: 0.9063rem;
+  line-height: 1.4;
+}
+
+.cta {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+
+.cta[data-quiet="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mobile {
+  display: none;
+}
+
+.burger,
+.close {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 99px;
+}
+
+.burger {
+  background: var(--bottle-raised);
+}
+
+.burger i,
+.close i {
+  position: absolute;
+  left: 14px;
+  height: 3px;
+  border-radius: 9px;
+  background: currentColor;
+}
+
+.burger i:nth-of-type(1) {
+  top: 18px;
+  width: 20px;
+}
+
+.burger i:nth-of-type(2) {
+  top: 27px;
+  left: 20px;
+  width: 14px;
+}
+
+.sheet {
+  --origin: calc(100% - var(--pad) - 24px) calc(var(--header) / 2);
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--leaf);
+  color: var(--ink);
+  clip-path: circle(0 at var(--origin));
+  transition:
+    clip-path 0.55s var(--ease-in-out),
+    display 0.55s allow-discrete,
+    overlay 0.55s allow-discrete;
+}
+
+.sheet[open] {
+  clip-path: circle(150vmax at var(--origin));
+}
+
+@starting-style {
+  .sheet[open] {
+    clip-path: circle(0 at var(--origin));
+  }
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+.close {
+  position: absolute;
+  top: calc((var(--header) - 48px) / 2);
+  right: var(--pad);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.close i {
+  top: 23px;
+  width: 20px;
+  rotate: 45deg;
+}
+
+.close i:last-child {
+  rotate: -45deg;
+}
+
+.sheetLinks {
+  display: grid;
+  gap: 4px;
+  padding: calc(var(--header) + 32px) var(--pad) 40px;
+}
+
+.sheetLinks a {
+  display: block;
+  padding: 6px 0;
+  font-size: clamp(2.75rem, 14vw, 4.5rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.sheet[open] .sheetLinks li {
+  animation: slide 0.6s var(--ease-out) calc(0.12s + var(--i) * 0.05s) backwards;
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@media (max-width: 899px) {
+
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .mobile {
+    display: block;
+  }
+}

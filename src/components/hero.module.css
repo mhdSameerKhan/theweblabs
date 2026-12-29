@@ -1,0 +1,249 @@
+/*
+  --u is one logo unit. The ring, headline and button are all placed in it, so the
+  composition stays the logo at any size.
+*/
+.hero {
+  --u: min(calc((100vw - 2 * var(--pad)) / 800), calc((100svh - 124px) / 482));
+  --size: calc(82 * var(--u));
+  --edge: var(--pad);
+  position: relative;
+  min-height: min(100svh, calc(482 * var(--u) + 300px));
+  padding-top: var(--header);
+  background: var(--bottle);
+  overflow: clip;
+}
+
+.mark {
+  position: absolute;
+  top: calc(var(--header) + (100% - var(--header) - 482 * var(--u)) / 2 - 6px);
+  right: var(--edge);
+  width: calc(579 * var(--u));
+  height: calc(482 * var(--u));
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+/* Font size 82u puts Mona's x-height (0.532em) at the height of a logo bar. */
+.title {
+  position: absolute;
+  top: calc(116.4 * var(--u));
+  right: calc(233 * var(--u));
+  font-size: var(--size);
+  text-align: right;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.row {
+  display: block;
+  height: calc(80 * var(--u));
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.word + .word {
+  margin-left: 0.2em;
+}
+
+.word::after {
+  content: "";
+  position: absolute;
+  inset: 0.353em 0 0.115em;
+  border-radius: 1em;
+  background: currentColor;
+  clip-path: inset(0 0 0 100% round 1em);
+}
+
+.arm {
+  position: absolute;
+  left: calc(139 * var(--u));
+  top: calc(305 * var(--u));
+  width: calc(204 * var(--u));
+  height: calc(43 * var(--u));
+}
+
+.magnet {
+  width: 100%;
+  height: 100%;
+}
+
+.cta {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--leaf);
+  color: var(--ink);
+  font-size: clamp(1rem, calc(13.5 * var(--u)), 1.75rem);
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    scale 0.25s var(--ease-out);
+}
+
+.cta:hover {
+  background: var(--white);
+}
+
+.cta:active {
+  scale: 0.96;
+}
+
+.copy {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--header) + (100% - var(--header) - 482 * var(--u)) / 2 + 300 * var(--u));
+  width: min(430px, calc(100vw - 2 * var(--pad) - 440 * var(--u) - 40px));
+  color: var(--on-dark-soft);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--white);
+  font-weight: 500;
+  text-decoration-color: var(--leaf);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.25s;
+}
+
+.more:hover {
+  text-underline-offset: 3px;
+}
+
+/* Intro: bars rush in, ring draws, bars hand off to words. */
+:global([data-motion="full"]) .word::after {
+  animation: rush 1.5s calc(var(--i) * 0.07s) backwards;
+}
+
+:global([data-motion="full"]) .text {
+  display: inline-block;
+  animation: reveal 1.5s var(--ease-in-out) calc(var(--i) * 0.07s) backwards;
+}
+
+:global([data-motion="full"]) .draw {
+  animation: draw 1.15s var(--ease-in-out) 0.12s backwards;
+}
+
+:global([data-motion="full"]) .arm {
+  animation: arm 0.7s var(--ease-out) 1s backwards;
+}
+
+:global([data-motion="full"]) .copy {
+  animation: copy 0.9s var(--ease-out) 1.05s backwards;
+}
+
+@keyframes rush {
+  0% {
+    transform: translateX(-110vw);
+    clip-path: inset(0 0 0 0 round 1em);
+    animation-timing-function: var(--ease-out);
+  }
+  50%,
+  58% {
+    transform: none;
+    clip-path: inset(0 0 0 0 round 1em);
+    animation-timing-function: var(--ease-in-out);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 0 0 100% round 1em);
+  }
+}
+
+@keyframes reveal {
+  0%,
+  58% {
+    clip-path: inset(-0.1em 100% -0.2em -0.1em);
+  }
+  100% {
+    clip-path: inset(-0.1em -0.1em -0.2em -0.1em);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes arm {
+  from {
+    clip-path: inset(0 100% 0 0 round 99px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 99px);
+  }
+}
+
+@keyframes copy {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones: same logo, scaled up until the right half runs off the screen. */
+@media (max-width: 699px) {
+  .hero {
+    --u: min(calc(100vw / 340), calc((100svh - 250px) / 482));
+    --edge: calc(var(--pad) - 233 * var(--u));
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+
+  .mark {
+    position: relative;
+    top: 8px;
+    right: auto;
+    left: calc(100vw - var(--pad) - 346 * var(--u));
+  }
+
+  .title {
+    top: calc(76 * var(--u));
+    font-size: calc(74 * var(--u));
+  }
+
+  .row {
+    height: auto;
+    line-height: 1;
+  }
+
+  .row:last-child .word {
+    display: block;
+  }
+
+  .word + .word {
+    margin-left: 0;
+  }
+
+  .row:first-child .word + .word {
+    margin-left: 0.2em;
+  }
+
+  .copy {
+    position: static;
+    width: auto;
+    margin-top: 28px;
+    padding: 0 var(--pad);
+  }
+}

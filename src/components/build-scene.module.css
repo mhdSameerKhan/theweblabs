@@ -1,0 +1,496 @@
+.section {
+  background: var(--mist);
+}
+
+.track {
+  padding: var(--section) var(--pad);
+}
+
+.sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 88px);
+}
+
+:global([data-motion="full"]) .track {
+  height: 560svh;
+  padding-block: 0;
+}
+
+:global([data-motion="full"]) .sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  align-items: center;
+}
+
+.title {
+  font-size: var(--step-3);
+}
+
+.steps {
+  display: grid;
+  gap: 6px;
+  margin-top: clamp(24px, 4.5svh, 48px);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+  color: #5f7a6d;
+  transition: color 0.3s;
+}
+
+.steps h3 {
+  font-size: var(--step-2);
+  font-stretch: 106%;
+  line-height: 44px;
+}
+
+.steps p {
+  max-width: 340px;
+  padding-bottom: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-weight: 600;
+}
+
+.number svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.number circle:first-child {
+  stroke: rgb(6 36 26 / 0.13);
+}
+
+.number circle:last-child {
+  --p: 1;
+  stroke: var(--green);
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: calc(1.02 - var(--p) * 1.02);
+}
+
+/*
+  While pinned, text sits out of flow and the steps below it move aside with a transform.
+  Nothing changes size, so the column never jumps.
+*/
+@media (min-width: 900px) {
+  :global([data-motion="full"]) .steps {
+    --open: calc(4.5em + 14px);
+    padding-bottom: var(--open);
+  }
+
+  :global([data-motion="full"]) .steps li {
+    position: relative;
+    transition:
+      color 0.3s,
+      transform 0.5s var(--ease-out);
+  }
+
+  :global([data-motion="full"]) .steps li[data-active="true"] ~ li {
+    transform: translateY(var(--open));
+  }
+
+  :global([data-motion="full"]) .steps p {
+    position: absolute;
+    top: 44px;
+    left: 62px;
+    right: 0;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  :global([data-motion="full"]) .steps li[data-active="true"] p {
+    opacity: 1;
+    transition: opacity 0.35s 0.12s;
+  }
+}
+
+:global([data-motion="reduced"]) .steps li,
+.steps li[data-active="true"] {
+  color: var(--ink);
+}
+
+/* The page being built. Default styles are the launched state. */
+.frame {
+  position: relative;
+  width: 100%;
+  height: min(680px, 76svh);
+  min-height: 440px;
+  container-type: inline-size;
+}
+
+.address {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 18px;
+  border-radius: 99px;
+  background: var(--white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.address > span {
+  display: grid;
+  overflow: hidden;
+}
+
+.address i {
+  grid-area: 1 / 1;
+  font-style: normal;
+  text-align: center;
+}
+
+.address [data-draft] {
+  color: var(--ink-soft);
+  transform: translateY(-110%);
+}
+
+.address svg {
+  width: 20px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.address path {
+  stroke-dasharray: 1;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 66px clamp(16px, 4cqi, 36px) clamp(16px, 4cqi, 32px);
+  border-radius: clamp(24px, 3vw, 40px);
+  background: var(--pine);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--kite-sky);
+}
+
+.slot {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+.slot > span:first-child {
+  display: block;
+}
+
+.bar,
+.box {
+  --wipe: 100%;
+  position: absolute;
+  inset: 14% 0;
+  border-radius: 99px;
+  background: var(--white);
+  transform-origin: 0 50%;
+  clip-path: inset(0 0 0 var(--wipe) round 99px);
+}
+
+.box {
+  inset: 0;
+  border-radius: 24px;
+  clip-path: inset(0 0 0 var(--wipe) round 24px);
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3cqi, 24px);
+  font-size: 0.9375rem;
+}
+
+.nav > :first-child {
+  margin-right: auto;
+}
+
+.nav b {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 0;
+}
+
+.copy {
+  position: relative;
+  justify-self: start;
+}
+
+.big {
+  font-size: clamp(2rem, 7.4cqi, 4rem);
+  font-weight: 700;
+  font-stretch: 84%;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.button {
+  margin-top: 18px;
+}
+
+.button em {
+  display: block;
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: var(--kite-blue);
+  color: var(--white);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.touch {
+  position: absolute;
+  left: 54px;
+  bottom: -4px;
+  width: 52px;
+  height: 52px;
+  border-radius: 99px;
+  background: rgb(6 36 26 / 0.35);
+  opacity: 0;
+}
+
+.picture {
+  position: relative;
+  height: 82%;
+}
+
+.kite {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.kite svg {
+  width: 100%;
+  height: 100%;
+}
+
+.products {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8cqi, 14px);
+}
+
+.product {
+  position: relative;
+}
+
+.product > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 24px;
+  background: var(--white);
+}
+
+.product svg {
+  width: auto;
+  height: 62px;
+}
+
+.product p {
+  display: grid;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.product b {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.paper {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  padding: clamp(28px, 7cqi, 64px);
+  border-radius: clamp(24px, 3vw, 40px);
+  background: var(--white);
+  visibility: hidden;
+}
+
+.paperTitle {
+  font-size: clamp(1.6rem, 6cqi, 3rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.paper ul {
+  margin-top: clamp(16px, 4cqi, 36px);
+}
+
+.paper li {
+  padding: 0.62em 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1rem, 2.7cqi, 1.375rem);
+  line-height: 1.4;
+}
+
+.paper s {
+  position: relative;
+  text-decoration: none;
+}
+
+.paper s i {
+  position: absolute;
+  inset: 52% -3px auto;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--green);
+  transform-origin: 0 50%;
+}
+
+.paper ins {
+  display: inline-block;
+  color: #087a42;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* The mock is a real responsive layout: narrowing the frame trips this query. */
+@container (max-width: 460px) {
+  .nav > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+
+  .copy {
+    grid-row: 2;
+  }
+
+  .picture {
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .big {
+    font-size: 2.4rem;
+  }
+
+  .product > div {
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 6px;
+    border-radius: 18px;
+    text-align: center;
+  }
+
+  .product svg {
+    height: 52px;
+  }
+
+  .product p {
+    font-size: 0.6875rem;
+  }
+
+  .product b {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .sticky {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global([data-motion="full"]) .sticky {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 32px 0 24px;
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 8.4vw, 2.75rem);
+  }
+
+  /* One step at a time, all in the same cell. */
+  :global([data-motion="full"]) .steps {
+    margin-top: 16px;
+  }
+
+  :global([data-motion="full"]) .steps li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  :global([data-motion="full"]) .steps li[data-active="true"] {
+    opacity: 1;
+  }
+
+  .steps p {
+    min-height: 5.2em;
+  }
+
+  .frame {
+    min-height: 0;
+  }
+
+  :global([data-motion="full"]) .stage,
+  :global([data-motion="full"]) .frame {
+    height: 100%;
+  }
+
+  :global([data-motion="reduced"]) .frame {
+    height: 520px;
+  }
+}
