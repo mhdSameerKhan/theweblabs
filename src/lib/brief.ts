@@ -1,3 +1,4 @@
+import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 
 export const needs = [
@@ -7,6 +8,8 @@ export const needs = [
 
 export type Brief = {
   needs: string[];
+  /** Slugs of the portfolio projects the visitor saved. */
+  projects: string[];
   name: string;
   email: string;
   site: string;
@@ -22,10 +25,16 @@ function text(form: FormData, key: keyof typeof LIMITS) {
   return typeof value === "string" ? value.trim().slice(0, LIMITS[key]) : "";
 }
 
+/** Ticked values, minus anything the form never offered. */
+function picked(form: FormData, key: string, allowed: string[]) {
+  const sent = new Set(form.getAll(key));
+  return allowed.filter((value) => sent.has(value));
+}
+
 export function readBrief(form: FormData): Brief {
-  const allowed = new Set(needs.map((need) => need.value));
   return {
-    needs: form.getAll("needs").map(String).filter((value) => allowed.has(value)),
+    needs: picked(form, "needs", needs.map((need) => need.value)),
+    projects: picked(form, "projects", projects.map((project) => project.slug)),
     name: text(form, "name"),
     email: text(form, "email"),
     site: text(form, "site"),
@@ -40,6 +49,6 @@ export function checkBrief(brief: Brief): BriefErrors {
   if (!brief.email) errors.email = "Add an email address so we can reply.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email))
     errors.email = "Check this address. It should look like name@example.com.";
-  if (!brief.message) errors.message = "Tell us a little about what you are making.";
+  if (!brief.message) errors.message = "Tell us a little about what you need built.";
   return errors;
 }

@@ -2,12 +2,11 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useLayoutEffect, useRef } from "react";
-import { useReducedMotion } from "@/lib/motion-preference";
 import styles from "./pill-tabs.module.css";
 
 /** The edge in front moves with the first spring, the edge behind with the second. */
-export const LEAD = { type: "spring", stiffness: 520, damping: 38 } as const;
-export const TRAIL = { type: "spring", stiffness: 210, damping: 26 } as const;
+const LEAD = { type: "spring", stiffness: 520, damping: 38 } as const;
+const TRAIL = { type: "spring", stiffness: 210, damping: 26 } as const;
 
 type Props<T extends string> = {
   label: string;
@@ -23,7 +22,6 @@ export function PillTabs<T extends string>({ label, options, value, onChange }: 
   const right = useMotionValue(0);
   const width = useTransform(() => Math.max(0, right.get() - left.get()));
   const placed = useRef(false);
-  const reduced = useReducedMotion();
 
   useLayoutEffect(() => {
     const container = list.current;
@@ -44,7 +42,7 @@ export function PillTabs<T extends string>({ label, options, value, onChange }: 
       animate(right, nextRight, forward ? LEAD : TRAIL);
     }
 
-    place(!placed.current || reduced);
+    place(!placed.current);
     placed.current = true;
 
     // Fonts and viewport changes move the tabs without a value change.
@@ -55,7 +53,7 @@ export function PillTabs<T extends string>({ label, options, value, onChange }: 
     });
     observer.observe(container);
     return () => observer.disconnect();
-  }, [value, left, right, reduced]);
+  }, [value, left, right]);
 
   return (
     <div ref={list} className={styles.tabs} role="group" aria-label={label}>

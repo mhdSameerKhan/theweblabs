@@ -5,16 +5,12 @@ import Link from "next/link";
 import { useId } from "react";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { setReducedMotion, useReducedMotion } from "@/lib/motion-preference";
 import styles from "./footer.module.css";
 import { RING_CENTRE, RING_PATH, RingGradient } from "./logo";
 import { useScrollApi } from "./motion-provider";
 import { StretchText } from "./stretch-text";
-import { Toggle } from "./toggle";
 
 export function Footer() {
-  const reduced = useReducedMotion();
-
   return (
     <footer className={`${styles.footer} on-dark`}>
       <div className={styles.top}>
@@ -28,10 +24,10 @@ export function Footer() {
           </ul>
           <ul>
             <li>
-              <Link href="/#process">Process</Link>
+              <Link href="/portfolio">Portfolio</Link>
             </li>
             <li>
-              <Link href="/lab">Lab</Link>
+              <Link href="/#process">Process</Link>
             </li>
             <li>
               <Link href="/contact">Contact</Link>
@@ -53,14 +49,7 @@ export function Footer() {
           )}
         </nav>
 
-        <div className={styles.controls}>
-          <Toggle
-            label="Page motion"
-            checked={!reduced}
-            onChange={(on) => setReducedMotion(!on)}
-          />
-          <BackToTop />
-        </div>
+        <BackToTop />
       </div>
 
       <StretchText

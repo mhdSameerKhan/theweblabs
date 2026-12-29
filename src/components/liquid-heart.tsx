@@ -18,24 +18,35 @@ const DROPS = [
   { x: -58, y: 4, r: 5 },
 ];
 
-type Props = { label: string; size?: number };
+type Props = {
+  label: string;
+  size?: number;
+  className?: string;
+  /** Pass both to control the heart from outside. Without them it keeps its own state. */
+  liked?: boolean;
+  onChange?: (liked: boolean) => void;
+};
 
 /** Fills like a glass, then throws a few drops that pinch off through a goo filter. */
-export function LiquidHeart({ label, size = 120 }: Props) {
-  const [liked, setLiked] = useState(false);
+export function LiquidHeart({ label, size = 120, className, liked: given, onChange }: Props) {
+  const [own, setOwn] = useState(false);
+  const liked = given ?? own;
   const clip = useId();
   const goo = useId();
 
   return (
     <motion.button
       type="button"
-      className={styles.heart}
+      className={`${styles.heart} ${className ?? ""}`}
       style={{ width: size, height: size }}
       aria-pressed={liked}
       aria-label={label}
       whileTap={{ scale: 0.84 }}
       transition={{ type: "spring", stiffness: 480, damping: 14 }}
-      onClick={() => setLiked((value) => !value)}
+      onClick={() => {
+        setOwn(!liked);
+        onChange?.(!liked);
+      }}
     >
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs>
@@ -60,7 +71,7 @@ export function LiquidHeart({ label, size = 120 }: Props) {
           </motion.g>
         </g>
 
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {liked && (
             <motion.g key="drops" filter={`url(#${goo})`} exit={{ opacity: 0 }}>
               <motion.path

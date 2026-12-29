@@ -1,0 +1,7 @@
+.save {
+  --heart-empty: #7d9488;
+  flex: none;
+  padding: 12px;
+  border-radius: 99px;
+  background: var(--white);
+}

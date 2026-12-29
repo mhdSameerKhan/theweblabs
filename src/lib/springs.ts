@@ -1,4 +1,4 @@
-/** Spring settings shared by the site and quoted on the lab page. */
+/** Spring settings shared across the site. */
 export const springs = {
   /** Small parts under a finger: thumbs, ticks, tabs. */
   snap: { type: "spring", stiffness: 620, damping: 32 },

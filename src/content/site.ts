@@ -1,11 +1,11 @@
 /**
- * Facts about the studio. Everything on the site that only you can know lives here.
+ * Facts about the company. Everything on the site that only you can know lives here.
  * Leave a value empty and the page hides it instead of showing a placeholder.
  */
 export const site = {
   name: "The Web Labs",
   description:
-    "The Web Labs is a web studio. We design and code marketing sites, online shops and web apps.",
+    "The Web Labs is a software house. We design, build and run SaaS products, custom software, mobile apps, websites and AI tools.",
   /** Public email address. Shown in the footer and on the contact page when set. */
   email: "",
   /** For example: { label: "Instagram", href: "https://instagram.com/yourname" } */

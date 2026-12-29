@@ -35,7 +35,7 @@
   gap: 40px;
 }
 
-/* Four stacked bars, like the logo. The pill hugs the label it sits behind. */
+/* Stacked bars, like the logo. The pill hugs the label it sits behind. */
 .tabs {
   display: grid;
   justify-items: start;
@@ -47,7 +47,7 @@
   position: relative;
   padding: 0.24em clamp(18px, 1.9vw, 30px) 0.3em;
   border-radius: 99px;
-  font-size: var(--step-3);
+  font-size: clamp(2rem, 1.2rem + 2.7vw, 3.6rem);
   font-weight: 600;
   font-stretch: 108%;
   letter-spacing: -0.045em;
@@ -78,15 +78,25 @@
 }
 
 .text {
-  min-height: 116px;
-  max-width: 400px;
+  min-height: 9.6em;
+  max-width: 440px;
   font-size: var(--step-1);
   line-height: 1.45;
 }
 
+.hint {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 16px;
+}
+
 .text a {
-  display: inline-block;
-  margin-top: 14px;
   font-weight: 600;
   text-decoration-color: var(--green);
   text-decoration-thickness: 2px;
@@ -95,11 +105,12 @@
 
 .stage {
   position: relative;
-  height: clamp(480px, 46vw, 640px);
+  min-height: clamp(520px, 46vw, 640px);
 }
 
 .slide {
-  height: 100%;
+  position: absolute;
+  inset: 0;
 }
 
 @media (max-width: 899px) {
@@ -113,7 +124,7 @@
   }
 
   .stage {
-    height: 480px;
+    min-height: 540px;
   }
 
   .text {

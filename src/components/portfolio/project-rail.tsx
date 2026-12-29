@@ -3,17 +3,14 @@
 import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import Link from "next/link";
 import { useRef } from "react";
+import { projects } from "@/content/projects";
 import { springs } from "@/lib/springs";
 import { Handoff } from "../handoff";
-import { specimens } from "./catalogue";
-import styles from "./lab-rail.module.css";
-import { SpecimenTile } from "./specimen-tile";
+import { ProjectCard } from "./project-card";
+import styles from "./project-rail.module.css";
 
-const picks = ["heart", "hold", "dial", "progress", "tilt", "skeleton", "toggle"];
-const shown = picks.flatMap((id) => specimens.filter((item) => item.id === id));
-
-/** A row you can scroll or step through. Tiles lean into the direction of travel. */
-export function LabRail() {
+/** A row you can scroll or step through. Cards lean into the direction of travel. */
+export function ProjectRail() {
   const rail = useRef<HTMLUListElement>(null);
   const { scrollX } = useScroll({ container: rail });
   const lean = useSpring(
@@ -23,17 +20,17 @@ export function LabRail() {
 
   function move(direction: 1 | -1) {
     const list = rail.current;
-    const tile = list?.firstElementChild;
-    if (!list || !(tile instanceof HTMLElement)) return;
-    list.scrollBy({ left: direction * (tile.offsetWidth + 24), behavior: "smooth" });
+    const card = list?.firstElementChild;
+    if (!list || !(card instanceof HTMLElement)) return;
+    list.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: "smooth" });
   }
 
   return (
-    <section id="lab" className={`${styles.section} on-dark`}>
+    <section className={`${styles.section} on-dark`}>
       <div className={styles.head}>
-        <Handoff className={styles.title}>From the lab</Handoff>
+        <Handoff className={styles.title}>Portfolio</Handoff>
         <div className={styles.intro}>
-          <p>Small working parts for buttons, menus and waiting. Press, hold and drag them.</p>
+          <p>SaaS products, internal systems, apps and sites. Save the ones close to your idea.</p>
           <div className={styles.arrows}>
             <button type="button" onClick={() => move(-1)} aria-label="Previous">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -50,15 +47,15 @@ export function LabRail() {
       </div>
 
       <ul ref={rail} className={styles.rail}>
-        {shown.map((specimen) => (
-          <motion.li key={specimen.id} style={{ skewX: lean }}>
-            <SpecimenTile specimen={specimen} heading="h3" />
+        {projects.slice(0, 6).map((project) => (
+          <motion.li key={project.slug} style={{ skewX: lean }}>
+            <ProjectCard project={project} heading="h3" />
           </motion.li>
         ))}
         <li className={styles.last}>
-          <Link href="/lab">
-            <span>Open the lab</span>
-            <small>{specimens.length} parts, with their settings</small>
+          <Link href="/portfolio">
+            <span>See the full portfolio</span>
+            <small>{projects.length} projects</small>
           </Link>
         </li>
       </ul>

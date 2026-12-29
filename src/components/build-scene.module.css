@@ -12,12 +12,12 @@
   gap: clamp(32px, 5vw, 88px);
 }
 
-:global([data-motion="full"]) .track {
+:global([data-js]) .track {
   height: 560svh;
   padding-block: 0;
 }
 
-:global([data-motion="full"]) .sticky {
+:global([data-js]) .sticky {
   position: sticky;
   top: 0;
   height: 100svh;
@@ -89,23 +89,23 @@
   Nothing changes size, so the column never jumps.
 */
 @media (min-width: 900px) {
-  :global([data-motion="full"]) .steps {
+  :global([data-js]) .steps {
     --open: calc(4.5em + 14px);
     padding-bottom: var(--open);
   }
 
-  :global([data-motion="full"]) .steps li {
+  :global([data-js]) .steps li {
     position: relative;
     transition:
       color 0.3s,
       transform 0.5s var(--ease-out);
   }
 
-  :global([data-motion="full"]) .steps li[data-active="true"] ~ li {
+  :global([data-js]) .steps li[data-active="true"] ~ li {
     transform: translateY(var(--open));
   }
 
-  :global([data-motion="full"]) .steps p {
+  :global([data-js]) .steps p {
     position: absolute;
     top: 44px;
     left: 62px;
@@ -115,13 +115,13 @@
     transition: opacity 0.2s;
   }
 
-  :global([data-motion="full"]) .steps li[data-active="true"] p {
+  :global([data-js]) .steps li[data-active="true"] p {
     opacity: 1;
     transition: opacity 0.35s 0.12s;
   }
 }
 
-:global([data-motion="reduced"]) .steps li,
+:global(html:not([data-js])) .steps li,
 .steps li[data-active="true"] {
   color: var(--ink);
 }
@@ -192,11 +192,11 @@
   background: var(--pine);
 }
 
-.sky {
+.flood {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--kite-sky);
+  background: var(--kite-yellow);
 }
 
 .slot {
@@ -300,29 +300,30 @@
   height: 82%;
 }
 
-.kite {
+.board {
   position: absolute;
   inset: 0;
   z-index: 4;
 }
 
-.kite svg {
+.board svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 18px 22px rgb(6 36 26 / 0.18));
 }
 
-.products {
+.staff {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 1.8cqi, 14px);
 }
 
-.product {
+.person {
   position: relative;
 }
 
-.product > div {
+.person > div {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -332,18 +333,25 @@
   background: var(--white);
 }
 
-.product svg {
-  width: auto;
-  height: 62px;
+.person i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 650;
 }
 
-.product p {
+.person p {
   display: grid;
   font-size: 0.8125rem;
   line-height: 1.35;
 }
 
-.product b {
+.person b {
   font-size: 1rem;
   font-weight: 650;
 }
@@ -425,7 +433,7 @@
     font-size: 2.4rem;
   }
 
-  .product > div {
+  .person > div {
     flex-direction: column;
     gap: 6px;
     padding: 12px 6px;
@@ -433,15 +441,16 @@
     text-align: center;
   }
 
-  .product svg {
-    height: 52px;
+  .person i {
+    width: 38px;
+    height: 38px;
   }
 
-  .product p {
+  .person p {
     font-size: 0.6875rem;
   }
 
-  .product b {
+  .person b {
     font-size: 0.875rem;
   }
 }
@@ -451,7 +460,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :global([data-motion="full"]) .sticky {
+  :global([data-js]) .sticky {
     grid-template-rows: auto minmax(0, 1fr);
     align-items: start;
     gap: 16px;
@@ -463,17 +472,17 @@
   }
 
   /* One step at a time, all in the same cell. */
-  :global([data-motion="full"]) .steps {
+  :global([data-js]) .steps {
     margin-top: 16px;
   }
 
-  :global([data-motion="full"]) .steps li {
+  :global([data-js]) .steps li {
     grid-area: 1 / 1;
     opacity: 0;
     transition: opacity 0.25s;
   }
 
-  :global([data-motion="full"]) .steps li[data-active="true"] {
+  :global([data-js]) .steps li[data-active="true"] {
     opacity: 1;
   }
 
@@ -485,12 +494,12 @@
     min-height: 0;
   }
 
-  :global([data-motion="full"]) .stage,
-  :global([data-motion="full"]) .frame {
+  :global([data-js]) .stage,
+  :global([data-js]) .frame {
     height: 100%;
   }
 
-  :global([data-motion="reduced"]) .frame {
+  :global(html:not([data-js])) .frame {
     height: 520px;
   }
 }

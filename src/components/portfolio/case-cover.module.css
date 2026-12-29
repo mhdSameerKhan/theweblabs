@@ -1,0 +1,15 @@
+.wrap {
+  background: linear-gradient(var(--bottle) 50%, var(--white) 50%);
+}
+
+.cover {
+  position: relative;
+  height: clamp(320px, 56vw, 86svh);
+  overflow: hidden;
+}
+
+@media (max-width: 699px) {
+  .cover {
+    height: 84vw;
+  }
+}

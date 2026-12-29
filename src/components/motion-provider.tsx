@@ -5,7 +5,6 @@ import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { useReducedMotion } from "@/lib/motion-preference";
 
 type ScrollApi = {
   /** Freeze page scroll, for example while the mobile menu is open. */
@@ -23,14 +22,11 @@ export function useScrollApi() {
 }
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion();
   const pathname = usePathname();
   const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (reduced) return;
-
-    // Our own preference decides whether Lenis runs, so its check stays off.
+    // The site always runs its full motion, so Lenis skips its own system check.
     const instance = new Lenis({
       lerp: 0.12,
       anchors: { offset: -100 },
@@ -48,7 +44,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       instance.destroy();
       lenis.current = null;
     };
-  }, [reduced]);
+  }, []);
 
   // Drop leftover momentum when the route changes, unless it targets an anchor.
   useEffect(() => {
@@ -76,7 +72,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ScrollContext value={api}>
-      <MotionConfig reducedMotion={reduced ? "always" : "never"}>{children}</MotionConfig>
+      <MotionConfig reducedMotion="never">{children}</MotionConfig>
     </ScrollContext>
   );
 }

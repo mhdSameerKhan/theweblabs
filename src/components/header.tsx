@@ -13,8 +13,8 @@ import { LogoMark } from "./logo";
 import { useScrollApi } from "./motion-provider";
 
 const links = [
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/#process", label: "Process" },
-  { href: "/lab", label: "Lab" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -33,7 +33,7 @@ export function Header() {
     setHidden(y > previous && y > 320);
   });
 
-  const current = links.find((link) => link.href === pathname)?.href ?? null;
+  const current = links.find((link) => pathname.startsWith(link.href))?.href ?? null;
   const active = guide ?? (pathname === "/services" ? "services" : current);
 
   return (

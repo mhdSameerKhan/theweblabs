@@ -1,0 +1,80 @@
+.slot {
+  position: sticky;
+  z-index: 20;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 76px;
+  pointer-events: none;
+}
+
+.bar {
+  --hold-bg: var(--bottle-raised);
+  --hold-fg: var(--white);
+  --hold-fill: var(--kite-red);
+  --hold-fill-fg: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 100%;
+  padding: 10px 10px 10px 14px;
+  border-radius: 99px;
+  background: var(--bottle);
+  box-shadow: 0 20px 50px -18px rgb(0 0 0 / 0.6);
+  pointer-events: auto;
+}
+
+.bar p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bar p span {
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  background: var(--leaf);
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+@media (max-width: 899px) {
+  .bar p span {
+    display: none;
+  }
+
+  .bar {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .actions :is(a, button) {
+    padding: 0 18px;
+    font-size: 0.9688rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .actions :is(a, button) {
+    padding: 0 12px;
+    font-size: 0.875rem;
+  }
+}

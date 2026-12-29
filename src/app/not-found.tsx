@@ -15,7 +15,7 @@ export default function NotFound() {
         </Handoff>
         <p>
           The link may be old, or the address may have a typo. Try the{" "}
-          <Link href="/">home page</Link> or the <Link href="/services">services</Link>.
+          <Link href="/">home page</Link> or the <Link href="/portfolio">portfolio</Link>.
         </p>
       </div>
       <BrokenLogo />

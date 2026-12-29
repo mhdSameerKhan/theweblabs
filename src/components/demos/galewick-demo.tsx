@@ -39,7 +39,7 @@ const products = [
   colors: [string, string, string];
 }[];
 
-export function ShopDemo() {
+export function GalewickDemo() {
   const [kind, setKind] = useState<KiteKind>("ray");
   const [state, setState] = useState<ProgressState>("idle");
   const [count, setCount] = useState(0);

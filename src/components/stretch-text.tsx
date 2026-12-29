@@ -9,7 +9,6 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef } from "react";
-import { useReducedMotion } from "@/lib/motion-preference";
 
 const FAR = -9999;
 
@@ -23,7 +22,6 @@ type Props = {
 
 /** Letters near the pointer widen along the font's width axis. */
 export function StretchText({ text, className, accent, accentClassName }: Props) {
-  const reduced = useReducedMotion();
   const pointer = useMotionValue(FAR);
 
   return (
@@ -31,7 +29,7 @@ export function StretchText({ text, className, accent, accentClassName }: Props)
       className={className}
       role="img"
       aria-label={text}
-      onPointerMove={(event) => !reduced && pointer.set(event.clientX)}
+      onPointerMove={(event) => pointer.set(event.clientX)}
       onPointerLeave={() => pointer.set(FAR)}
     >
       {[...text].map((letter, index) => (

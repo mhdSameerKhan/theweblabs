@@ -1,0 +1,170 @@
+.card {
+  --bone: #dbe6df;
+  --bone-light: #eef4f0;
+  --soft: var(--ink-soft);
+  position: relative;
+}
+
+:global(.on-dark) .card {
+  --bone: #0f4634;
+  --bone-light: #185945;
+  --soft: var(--on-dark-soft);
+}
+
+.media {
+  position: relative;
+  height: var(--card-height, 320px);
+  border-radius: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-radius 0.5s var(--ease-out);
+}
+
+.card:hover .media {
+  border-radius: 56px;
+}
+
+.text {
+  padding-top: 18px;
+}
+
+.text :is(h2, h3) {
+  font-size: var(--step-2);
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+}
+
+.text a {
+  text-decoration: none;
+}
+
+/* The whole card is the link. The heart sits above it. */
+.text a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+}
+
+.text a:focus-visible {
+  outline: 0;
+}
+
+.text a:focus-visible::after {
+  outline: 3px solid var(--focus, var(--green));
+  outline-offset: 4px;
+}
+
+.text p {
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.save {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+}
+
+/* Skeleton */
+.media::after,
+.line::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(
+      100deg,
+      transparent 35%,
+      var(--bone-light) 50%,
+      transparent 65%
+    )
+    var(--bone);
+  background-size: 260% 100%;
+  clip-path: inset(0 0 0 100%);
+}
+
+.media::after {
+  z-index: 1;
+  inset: 0;
+}
+
+.line {
+  position: relative;
+  display: inline-block;
+}
+
+.line::after {
+  inset: 0.18em 0 0.1em;
+  border-radius: 99px;
+}
+
+:global([data-js]) .card[data-state="wait"] :is(.media, .line)::after {
+  clip-path: inset(0 0 0 0 round 99px);
+  animation: shimmer 1.4s linear infinite;
+}
+
+:global([data-js]) .card[data-state="wait"] .media::after {
+  clip-path: inset(0);
+}
+
+:global([data-js]) .card[data-state="in"] .media::after {
+  animation:
+    shimmer 1.4s linear infinite,
+    handoff 0.7s var(--ease-in-out) 0.25s backwards;
+}
+
+:global([data-js]) .card[data-state="in"] .line::after {
+  animation: handoff 0.6s var(--ease-in-out) 0.4s backwards;
+}
+
+:global([data-js]) .card[data-state="in"] p .line::after {
+  animation-delay: 0.5s;
+}
+
+:global([data-js]) .card :is(.tags, .save) {
+  transition:
+    opacity 0.4s 0.75s,
+    scale 0.5s 0.75s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+:global([data-js]) .card[data-state="wait"] :is(.tags, .save) {
+  opacity: 0;
+}
+
+:global([data-js]) .card[data-state="wait"] .save {
+  scale: 0;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes handoff {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@media print {
+  .media::after,
+  .line::after {
+    display: none;
+  }
+}

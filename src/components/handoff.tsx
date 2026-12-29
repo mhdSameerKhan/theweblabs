@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useEnter } from "@/lib/use-enter";
 import styles from "./handoff.module.css";
 
 type Props = {
@@ -18,21 +19,7 @@ type Props = {
  */
 export function Handoff({ as: Tag = "h2", children, className, play = "view", id }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || play === "load") return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        element.dataset.state = "in";
-        observer.disconnect();
-      },
-      { rootMargin: "0px 0px -18% 0px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [play]);
+  useEnter(ref, play === "view");
 
   return (
     <Tag

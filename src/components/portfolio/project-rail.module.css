@@ -1,13 +1,8 @@
 .section {
-  --tile-soft: var(--on-dark-soft);
-  --tile-fg: var(--white);
+  --card-height: clamp(300px, 27vw, 380px);
   padding: var(--section) 0;
   background: var(--bottle);
   overflow: clip;
-}
-
-.section .rail [data-tone="bottle"] {
-  background: var(--bottle-raised);
 }
 
 .head {
@@ -83,9 +78,9 @@
   scrollbar-width: none;
 }
 
-.rail li {
+.rail > li {
   flex: none;
-  width: min(400px, 80vw);
+  width: min(460px, 80vw);
   scroll-snap-align: start;
 }
 
@@ -93,7 +88,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 320px;
+  height: var(--card-height);
   padding: 28px;
   border-radius: 32px;
   background: var(--leaf);

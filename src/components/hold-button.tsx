@@ -4,7 +4,7 @@ import { type AnimationPlaybackControls, animate, motion, useMotionValue, useTra
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./hold-button.module.css";
 
-export const HOLD_SECONDS = 0.9;
+const HOLD_SECONDS = 0.9;
 
 type Props = {
   label: string;

@@ -3,15 +3,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
 import { Fragment, useRef } from "react";
-import { type Service, type ServiceId, services } from "@/content/services";
+import { projects } from "@/content/projects";
+import { darkTones, type Service, services } from "@/content/services";
 import styles from "./service-panels.module.css";
-
-const tones: Record<ServiceId, string> = {
-  marketing: "sky",
-  shop: "yellow",
-  app: "mist",
-  care: "pine",
-};
 
 export function ServicePanels() {
   return (
@@ -29,6 +23,7 @@ export function ServicePanels() {
 
 /** Each panel sticks, and shrinks a little as the next one slides over it. */
 function Panel({ service, last }: { service: Service; last: boolean }) {
+  const project = projects.find((item) => item.service === service.id);
   const slot = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: slot, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, last ? 1 : 0.92]);
@@ -36,8 +31,8 @@ function Panel({ service, last }: { service: Service; last: boolean }) {
   return (
     <div ref={slot} className={styles.slot}>
       <motion.section
-        className={`${styles.panel} ${service.id === "care" ? "on-dark" : ""}`}
-        data-tone={tones[service.id]}
+        className={`${styles.panel} ${darkTones.includes(service.tone) ? "on-dark" : ""}`}
+        data-tone={service.tone}
         style={{ scale }}
         aria-labelledby={`${service.id}-name`}
       >
@@ -52,7 +47,10 @@ function Panel({ service, last }: { service: Service; last: boolean }) {
           </ul>
           <h3>Send us first</h3>
           <p>{service.sendUs}</p>
-          <Link href={`/contact?need=${service.id}`}>Ask about {service.name.toLowerCase()}</Link>
+          <div className={styles.links}>
+            <Link href={`/contact?need=${service.id}`}>Ask about this</Link>
+            {project && <Link href={`/portfolio/${project.slug}`}>See {project.name}</Link>}
+          </div>
         </div>
       </motion.section>
     </div>

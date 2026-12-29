@@ -1,0 +1,73 @@
+.next {
+  --focus: var(--ink);
+  position: relative;
+  display: grid;
+  padding: clamp(48px, 7vw, 112px) var(--pad);
+  background: var(--leaf);
+  color: var(--ink);
+  font-size: var(--step-1);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.next:focus-visible {
+  outline-offset: -8px;
+}
+
+/* A bar runs through, as it does on the buttons. */
+.next::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #92e982;
+  border-radius: 0 999px 999px 0;
+  transform: translateX(-101%);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.next strong {
+  margin-left: -0.04em;
+  font-size: clamp(3.2rem, 11vw, 11rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.next svg {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  width: clamp(56px, 11vw, 168px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: 0 -50%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .next:hover::before {
+    transform: none;
+  }
+
+  .next:hover strong {
+    transform: translateX(0.12em);
+  }
+
+  .next:hover svg {
+    transform: translateX(12px);
+  }
+}
+
+@media (max-width: 699px) {
+  .next svg {
+    top: 40px;
+    translate: none;
+  }
+}

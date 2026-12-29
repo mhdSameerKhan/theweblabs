@@ -4,7 +4,6 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MotionProvider } from "@/components/motion-provider";
 import { site, siteUrl } from "@/content/site";
-import { motionScript } from "@/lib/motion-preference-script";
 import "./globals.css";
 
 const mona = Mona_Sans({
@@ -16,14 +15,14 @@ const mona = Mona_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} | Web design and development`,
+    default: `${site.name} | Software house`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Web design and development`,
+    title: `${site.name} | Software house`,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -37,7 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={mona.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        {/* Styles that hide content until it animates in only apply once this has run. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.js=""' }} />
       </head>
       <body>
         <a href="#main" className="skip">

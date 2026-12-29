@@ -30,7 +30,7 @@ export function Closing() {
         </defs>
         <path d={RING_PATH} mask={`url(#${mask})`} />
       </svg>
-      <Handoff className={styles.title}>Tell us what you are making</Handoff>
+      <Handoff className={styles.title}>Tell us what you need built</Handoff>
       <div className={styles.action}>
         <ButtonLink href="/contact" tone="ink">
           Start a project

@@ -1,0 +1,128 @@
+.section {
+  padding: var(--section) var(--pad);
+  overflow: clip;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 48px;
+}
+
+.title {
+  font-size: var(--step-4);
+}
+
+.head p {
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(40px, 6vw, 88px);
+}
+
+.stack > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 52px);
+  width: fit-content;
+  min-height: clamp(72px, 7.4vw, 108px);
+  padding: 0 clamp(28px, 3.4vw, 52px);
+  border-radius: 99px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mist);
+  font-size: var(--step-1);
+  transition: color 0.3s;
+}
+
+/* Offsets borrowed from the logo, where no two bars start at the same place. */
+.stack > div:nth-child(1) {
+  margin-left: 14%;
+}
+
+.stack > div:nth-child(3) {
+  margin-left: 21%;
+}
+
+.stack > div:nth-child(4) {
+  margin-left: 7%;
+}
+
+.stack > div:nth-child(5) {
+  margin-left: 28%;
+}
+
+.stack > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--leaf);
+  transform: translateX(-102%);
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .stack > div:hover::before {
+    transform: none;
+  }
+}
+
+.stack dt {
+  font-size: var(--step-3);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.stack dd {
+  font-weight: 550;
+}
+
+:global([data-js]) .stack[data-state="wait"] > div {
+  transform: translateX(-110vw);
+}
+
+:global([data-js]) .stack[data-state="in"] > div {
+  animation: rush 0.95s var(--ease-out) calc(var(--i) * 0.08s) backwards;
+}
+
+@keyframes rush {
+  from {
+    transform: translateX(-110vw);
+  }
+}
+
+@media (max-width: 899px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stack > div,
+  .stack > div:nth-child(n) {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 6px 18px;
+    margin-left: 0;
+    padding: 20px 30px;
+    border-radius: 36px;
+  }
+
+  .stack > div:nth-child(even) {
+    margin-left: 5%;
+  }
+
+  .stack dt {
+    width: 100%;
+  }
+}

@@ -21,15 +21,15 @@
   clip-path: inset(0 0 0 100% round 1em);
 }
 
-:global([data-motion="full"]) .root[data-state="wait"] .text {
+:global([data-js]) .root[data-state="wait"] .text {
   opacity: 0;
 }
 
-:global([data-motion="full"]) .root[data-state="in"] .text {
+:global([data-js]) .root[data-state="in"] .text {
   animation: text 0.95s var(--ease-in-out) calc(var(--i) * var(--beat)) backwards;
 }
 
-:global([data-motion="full"]) .root[data-state="in"] .word::after {
+:global([data-js]) .root[data-state="in"] .word::after {
   animation: bar 0.95s calc(var(--i) * var(--beat)) backwards;
 }
 

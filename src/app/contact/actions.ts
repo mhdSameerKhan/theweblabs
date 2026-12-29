@@ -1,5 +1,6 @@
 "use server";
 
+import { projects } from "@/content/projects";
 import { type BriefErrors, checkBrief, needs, readBrief } from "@/lib/brief";
 
 export type SendState =
@@ -31,6 +32,11 @@ export async function sendBrief(_previous: SendState, form: FormData): Promise<S
     .map((need) => need.label)
     .join(", ");
 
+  const liked = projects
+    .filter((project) => brief.projects.includes(project.slug))
+    .map((project) => project.name)
+    .join(", ");
+
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -47,7 +53,8 @@ export async function sendBrief(_previous: SendState, form: FormData): Promise<S
           `Name: ${brief.name}`,
           `Email: ${brief.email}`,
           `Needs: ${wanted || "Not given"}`,
-          `Current site: ${brief.site || "Not given"}`,
+          `Current site or app: ${brief.site || "Not given"}`,
+          `Saved projects: ${liked || "None"}`,
           "",
           brief.message,
         ].join("\n"),

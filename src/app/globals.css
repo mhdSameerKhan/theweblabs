@@ -17,7 +17,7 @@
   --line-dark: rgb(255 255 255 / 0.16);
   --danger: #b3261e;
 
-  /* Only the kite shop demos use these */
+  /* Project covers and demos use these */
   --kite-red: #ff5533;
   --kite-yellow: #ffc83d;
   --kite-blue: #2563ff;
@@ -121,6 +121,39 @@ svg {
   color: var(--ink);
 }
 
+/* One background for each service and its projects. */
+[data-tone="yellow"] {
+  background: var(--kite-yellow);
+}
+
+[data-tone="pine"] {
+  background: var(--pine);
+}
+
+[data-tone="blue"] {
+  background: var(--kite-blue);
+}
+
+[data-tone="sky"] {
+  background: var(--kite-sky);
+}
+
+[data-tone="mist"] {
+  background: var(--mist);
+}
+
+[data-tone="night"] {
+  background: var(--bottle-raised);
+}
+
+[data-tone="red"] {
+  background: var(--kite-red);
+}
+
+[data-tone="leaf"] {
+  background: var(--leaf);
+}
+
 .on-dark {
   --focus: var(--leaf);
   color: var(--white);
@@ -149,17 +182,6 @@ svg {
 
 .skip:focus {
   transform: none;
-}
-
-/* The visitor can turn motion off in the footer. The OS setting is the default. */
-[data-motion="reduced"] *,
-[data-motion="reduced"] *::before,
-[data-motion="reduced"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0s !important;
 }
 
 @media (max-width: 899px) {

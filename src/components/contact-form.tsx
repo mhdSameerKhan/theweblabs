@@ -3,8 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { type SendState, sendBrief } from "@/app/contact/actions";
+import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
 import { type BriefErrors, checkBrief, needs, readBrief } from "@/lib/brief";
+import { useShortlist } from "@/lib/shortlist";
 import { springs } from "@/lib/springs";
 import styles from "./contact-form.module.css";
 import { HoldButton } from "./hold-button";
@@ -14,6 +16,7 @@ export function ContactForm({ initialNeed }: { initialNeed?: string }) {
   const [state, action, pending] = useActionState<SendState, FormData>(sendBrief, {
     status: "idle",
   });
+  const saved = useShortlist().flatMap((slug) => getProject(slug) ?? []);
   const [localErrors, setLocalErrors] = useState<BriefErrors | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
@@ -74,8 +77,20 @@ export function ContactForm({ initialNeed }: { initialNeed?: string }) {
         <Field name="name" label="Name" autoComplete="name" error={errors.name} />
         <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
       </div>
-      <Field name="site" label="Current site, if you have one" autoComplete="url" />
-      <Field name="message" label="What are you making?" error={errors.message} multiline />
+      <Field name="site" label="Current site or app, if you have one" autoComplete="url" />
+      <Field name="message" label="What do you need built?" error={errors.message} multiline />
+
+      {saved.length > 0 && (
+        <fieldset className={styles.needs}>
+          <legend>Projects you saved</legend>
+          {saved.map((project) => (
+            <label key={project.slug}>
+              <input type="checkbox" name="projects" value={project.slug} defaultChecked />
+              <span>{project.name}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
 
       <div className={styles.fax} aria-hidden="true">
         <label>

@@ -132,24 +132,24 @@
 }
 
 /* Intro: bars rush in, ring draws, bars hand off to words. */
-:global([data-motion="full"]) .word::after {
+:global([data-js]) .word::after {
   animation: rush 1.5s calc(var(--i) * 0.07s) backwards;
 }
 
-:global([data-motion="full"]) .text {
+:global([data-js]) .text {
   display: inline-block;
   animation: reveal 1.5s var(--ease-in-out) calc(var(--i) * 0.07s) backwards;
 }
 
-:global([data-motion="full"]) .draw {
+:global([data-js]) .draw {
   animation: draw 1.15s var(--ease-in-out) 0.12s backwards;
 }
 
-:global([data-motion="full"]) .arm {
+:global([data-js]) .arm {
   animation: arm 0.7s var(--ease-out) 1s backwards;
 }
 
-:global([data-motion="full"]) .copy {
+:global([data-js]) .copy {
   animation: copy 0.9s var(--ease-out) 1.05s backwards;
 }
 

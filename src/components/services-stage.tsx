@@ -3,28 +3,20 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { type ServiceId, services } from "@/content/services";
+import { getProject } from "@/content/projects";
+import { services } from "@/content/services";
 import { springs } from "@/lib/springs";
-import { AppDemo } from "./demos/app-demo";
-import { CareDemo } from "./demos/care-demo";
-import { MarketingDemo } from "./demos/marketing-demo";
-import { ShopDemo } from "./demos/shop-demo";
+import { demos } from "./demos";
 import { Handoff } from "./handoff";
 import styles from "./services-stage.module.css";
-
-const demos: Record<ServiceId, React.ComponentType> = {
-  marketing: MarketingDemo,
-  shop: ShopDemo,
-  app: AppDemo,
-  care: CareDemo,
-};
 
 export function ServicesStage() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
   const service = services[active];
-  const Demo = demos[service.id];
+  const { Demo, hint, slug } = demos[service.id];
+  const project = getProject(slug);
 
   function onKeyDown(event: React.KeyboardEvent) {
     const last = services.length - 1;
@@ -47,7 +39,7 @@ export function ServicesStage() {
       <div className={styles.head}>
         <Handoff className={styles.title}>What we build</Handoff>
         <p>
-          Every demo here belongs to one kite shop, which we made up. Pick a job and try its demo.
+          Pick a service and try a working piece of a project from the portfolio.
         </p>
       </div>
 
@@ -89,7 +81,11 @@ export function ServicesStage() {
                 transition={springs.panel}
               >
                 <p>{service.summary}</p>
-                <Link href={`/services#${service.id}`}>What you get</Link>
+                <p className={styles.hint}>{hint}</p>
+                <div className={styles.links}>
+                  <Link href={`/services#${service.id}`}>What you get</Link>
+                  {project && <Link href={`/portfolio/${slug}`}>See {project.name}</Link>}
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>

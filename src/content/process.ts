@@ -1,22 +1,22 @@
 export const steps = [
   {
     name: "Brief",
-    text: "You tell us what the site has to do. We write it up on one page and you correct it.",
+    text: "You tell us what the software has to do. We write it up on one page and you correct it.",
   },
   {
-    name: "Wireframe",
-    text: "Next come plain boxes. Moving a box takes a minute, so this is the time to argue about the layout.",
+    name: "Prototype",
+    text: "Next come plain screens you can click. Moving a box takes a minute, so this is the time to argue.",
   },
   {
     name: "Design",
-    text: "Type, colour and pictures go in. You see full pages with your own words on them.",
+    text: "Type, colour and real data go in. You see every screen the way your users will.",
   },
   {
     name: "Build",
-    text: "We code it for phones first, then for larger screens, and add the motion.",
+    text: "We build in short rounds and test on phones as we go. You try each round yourself.",
   },
   {
     name: "Launch",
-    text: "The site moves to your domain. We watch it closely at the start and fix what turns up.",
+    text: "It goes live on your domain. We watch it closely at the start and fix what turns up.",
   },
 ];

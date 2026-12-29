@@ -13,6 +13,37 @@
   line-height: 0.98;
 }
 
+.boneTitle {
+  display: block;
+  width: 88%;
+  height: calc(var(--step-4) * 0.62);
+  margin-top: calc(var(--step-4) * 0.24);
+  border-radius: 99px;
+  background: #c3dac6;
+}
+
+.boneTitle + .boneTitle {
+  width: 60%;
+}
+
+.bones {
+  display: grid;
+  gap: 40px;
+}
+
+.bones span {
+  border-radius: 20px;
+  background: var(--white);
+  animation: wait 0.7s ease-in-out calc(var(--i) * 0.09s) infinite alternate;
+}
+
+@keyframes wait {
+  to {
+    background: #f4faf2;
+    opacity: 0.6;
+  }
+}
+
 .tips {
   margin-top: clamp(32px, 5vw, 72px);
 }

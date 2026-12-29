@@ -6,15 +6,15 @@ import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Start a project",
-  description: "Tell The Web Labs what you are making. A few sentences is enough to begin.",
+  description: "Tell The Web Labs what you need built. A few sentences is enough to begin.",
   alternates: { canonical: "/contact" },
 };
 
 const tips = [
-  "Who the site is for, and what they should do on it",
+  "Who will use it, and the one thing they need to get done",
+  "What you use today, even if it is a spreadsheet",
   "The date it has to be live, if there is one",
   "A rough budget, so we suggest the right size of job",
-  "Links to sites you like, and one you cannot stand",
 ];
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
